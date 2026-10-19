@@ -1,5 +1,4 @@
-{ den, ... }:
-{
+{ den, ... }: {
   # user aspect
   den.aspects.tux = {
     includes = [
@@ -8,11 +7,7 @@
       (den.batteries.user-shell "fish")
     ];
 
-    homeManager =
-      { pkgs, ... }:
-      {
-        home.packages = [ pkgs.htop ];
-      };
+    homeManager = { pkgs, ... }: { home.packages = [ pkgs.htop ]; };
 
     # user can provide NixOS configurations
     # to any host it is included on
