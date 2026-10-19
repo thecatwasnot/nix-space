@@ -1,16 +1,14 @@
-# Getting Started Guide
+# Nix In Space
 
-Steps you can follow after cloning this template:
-
-- Be sure to read the [den documentation](https://den.denful.dev)
-
-- Update den input.
-
+Enter the development shell
 ```console
-nix flake update den
+nix develop
+```
+Run the custom neovim configuration from anywere
+```console
+nix run #neovim
 ```
 
-- Edit [modules/hosts.nix](modules/hosts.nix)
 
 - Build
 
