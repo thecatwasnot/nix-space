@@ -1,14 +1,16 @@
 # Nix In Space
 
 Enter the development shell
+
 ```console
 nix develop
 ```
+
 Run the custom neovim configuration from anywere
+
 ```console
 nix run #neovim
 ```
-
 
 - Build
 
