@@ -110,6 +110,20 @@
         '';
       };
 
+      # Toggleterm
+      terminal.toggleterm = {
+        enable = true;
+        mappings.open = "<C-t>"; # key to toggle the terminal
+        setupOpts = {
+          direction = "float"; # "horizontal" | "vertical" | "tab" | "float"
+          float_opts = {
+            border = "curved";
+          };
+          # size = 15;                    # rows for horizontal, columns for vertical
+        };
+        lazygit.enable = true; # optional: lazygit in a floating terminal
+      };
+
       # Diagnostics
       diagnostics = {
         enable = true;
