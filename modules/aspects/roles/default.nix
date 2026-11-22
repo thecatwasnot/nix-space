@@ -3,6 +3,8 @@
     includes = with den.aspects; [
       core.system.boot.systemd
       core.system.facter
+
+      core.users.root-user # Gets ssh keys from wheel uers
     ];
   };
 }
