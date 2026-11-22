@@ -5,6 +5,9 @@
   # enable hm by default
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
 
+  # Reserve 'settings' so aspects can declare typed settings without pipeline dispatch
+  den.reservedKeys = [ "settings" ];
+
   # User TODO: REMOVE THIS
   den.aspects.tux.nixos = {
     boot.loader.grub.enable = false;
