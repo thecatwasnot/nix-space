@@ -9,9 +9,7 @@
           command = "zellij --config ./config.kdl";
         }
       ];
-      packages = with pkgs; [
-        zellij
-      ];
+      packages = with pkgs; [ zellij ];
     };
   };
 }
