@@ -4,7 +4,9 @@
       core.system.boot.systemd
       core.system.facter
 
+      core.sshd
       core.users.root-user # Gets ssh keys from wheel uers
+      core.secrets
     ];
   };
 }
