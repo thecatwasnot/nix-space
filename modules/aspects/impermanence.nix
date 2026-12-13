@@ -29,9 +29,7 @@
           "/etc/adjtime"
           "/var/lib/systemd/credential.secret"
         ];
-        directories = [
-          "/var/lib/nixos"
-        ];
+        directories = [ "/var/lib/nixos" ];
       };
     };
     collect.nixos =
@@ -61,7 +59,8 @@
       }:
       {
         config =
-          lib.mkIf (host.hasAspect den.aspects.disk.btrfs-mirror && host.settings.impermanence.wipeRootOnBoot)
+          lib.mkIf
+            (host.hasAspect den.aspects.disk.root-btrfs-mirror && host.settings.impermanence.wipeRootOnBoot)
             {
               boot.initrd.systemd = {
                 services.rollback = {

@@ -18,10 +18,21 @@
       };
     };
     settings = {
-      disk.btrfs-mirror = {
-        devices.disk-1 = "/dev/disk/by-id/ata-T-FORCE_1TB_TPBF2311150010509693";
-        devices.disk-2 = "/dev/disk/by-id/ata-T-FORCE_1TB_TPBF2409020140102598";
-        luks-key = "/dev/disk/by-id/usb-Verbatim_STORE_N_GO_7D93B02BDDE998BE-0:0";
+      disk = {
+        root-btrfs-mirror = {
+          devices = {
+            root1 = "ata-T-FORCE_1TB_TPBF2311150010509693";
+            root2 = "ata-T-FORCE_1TB_TPBF2409020140102598";
+          };
+          luks-key = "/dev/disk/by-id/usb-Verbatim_STORE_N_GO_7D93B02BDDE998BE-0:0";
+        };
+        backup-btrfs = {
+          devices = {
+            nebula-backup1 = "wwn-0x5000c500e447907d";
+            nebula-backup2 = "wwn-0x5000c500e447acd5";
+          };
+          luks-key = "/dev/disk/by-id/usb-Verbatim_STORE_N_GO_7D93B02BDDE998BE-0:0";
+        };
       };
       impermanence.wipeRootOnBoot = false;
     };
@@ -30,7 +41,8 @@
   den.aspects.nebula = {
     includes = with den.aspects; [
       roles.default
-      disk.btrfs-mirror
+      disk.root-btrfs-mirror
+      disk.backup-btrfs
       impermanence
     ];
     nixos = { };
