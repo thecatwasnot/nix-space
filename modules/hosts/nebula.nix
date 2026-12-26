@@ -36,6 +36,7 @@
       };
       impermanence.wipeRootOnBoot = false;
     };
+    sshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH63k84W8ZgcQPPJN8bJ2shKTk74s9qWP0MCoE+k32z7";
   };
 
   den.aspects.nebula = {

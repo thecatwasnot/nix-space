@@ -6,7 +6,7 @@
 
       core.sshd
       core.users.root-user # Gets ssh keys from wheel uers
-      core.secrets
+      core.nix-secrets
     ];
   };
 }

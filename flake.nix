@@ -24,13 +24,16 @@
     };
     impermanence.url = "github:nix-community/impermanence";
     import-tree.url = "github:denful/import-tree";
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nvf.url = "github:notashelf/nvf";
-    secrets.url = "github:thecatwasnot/nix-secrets";
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
+    my-secrets = {
+      url = "git+ssh://git@github.com/thecatwasnot/nix-secrets.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-secrets = {
+      url = "github:unnamed-systems/nix-secrets";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nvf.url = "github:notashelf/nvf";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";

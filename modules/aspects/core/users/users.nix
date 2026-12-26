@@ -1,9 +1,4 @@
-{
-  den,
-  lib,
-  inputs,
-  ...
-}:
+{ den, lib, ... }:
 let
   userEnrichBranches =
     { host, user }:
@@ -14,8 +9,6 @@ let
       gid = if (user.system.gid or null) != null then user.system.gid else uid;
       subUidStart = if uid != null then 100000 + ((uid - 1000) * 65536) else null;
 
-      sopsFile = "${inputs.secrets}/users/${userName}/main.yaml";
-      hasPasswordSecret = builtins.pathExists sopsFile;
     in
     {
       nixos = { config, ... }: {
@@ -28,6 +21,7 @@ let
           extraGroups = user.system.extraGroups or [ ];
           linger = user.system.linger;
           description = lib.mkDefault (user.identity.displayName or "");
+          hashedPasswordFile = config.security.nix-secrets.secrets."user-${userName}-password".path;
         }
         // lib.optionalAttrs (uid != null) {
           inherit uid;
@@ -43,18 +37,15 @@ let
               count = 65536;
             }
           ];
-        }
-        // lib.optionalAttrs hasPasswordSecret {
-          hashedPasswordFile = config.sops.secrets."user-${userName}-password".path;
         };
 
-        sops.secrets = lib.optionalAttrs hasPasswordSecret {
+        security.nix-secrets.secrets = {
           "user-${userName}-password" = {
-            inherit sopsFile;
-            key = "password";
+            recipients = [ "all" ];
             neededForUsers = true;
           };
         };
+
       };
     };
 in
