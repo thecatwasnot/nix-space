@@ -8,10 +8,10 @@
   flake-file.inputs = {
     impermanence.url = "github:nix-community/impermanence";
   };
-  den.aspects.impermanence = {
+  den.aspects.core.impermanence = {
     includes = [
-      den.aspects.impermanence.collect
-      den.aspects.impermanence.rollback-btrfs
+      den.aspects.core.impermanence.collect
+      den.aspects.core.impermanence.rollback-btrfs
     ];
 
     settings.wipeRootOnBoot = lib.mkOption {

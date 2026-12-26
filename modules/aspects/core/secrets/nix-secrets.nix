@@ -19,7 +19,7 @@ in
         storagePath = "/home/cole/nix-secrets/secrets";
         identityPaths = [
           (
-            if host.hasAspect den.aspects.impermanence then
+            if host.hasAspect den.aspects.core.impermanence then
               "/persist/etc/ssh/ssh_host_ed25519_key"
             else
               "/etc/ssh/ssh_host_ed25519_key"

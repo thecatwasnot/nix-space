@@ -34,7 +34,7 @@
           luks-key = "/dev/disk/by-id/usb-Verbatim_STORE_N_GO_7D93B02BDDE998BE-0:0";
         };
       };
-      impermanence.wipeRootOnBoot = false;
+      core.impermanence.wipeRootOnBoot = false;
     };
     sshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH63k84W8ZgcQPPJN8bJ2shKTk74s9qWP0MCoE+k32z7";
   };
@@ -44,7 +44,7 @@
       roles.default
       disk.root-btrfs-mirror
       disk.backup-btrfs
-      impermanence
+      core.impermanence
     ];
     nixos = { };
   };
