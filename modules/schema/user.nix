@@ -25,6 +25,10 @@ in
             );
             default = [ ];
           };
+          gpgKeys = mkOption {
+            type = types.listOf types.str;
+            default = [ ];
+          };
         };
         system = {
           uid = mkOption {

@@ -60,7 +60,9 @@
       {
         config =
           lib.mkIf
-            (host.hasAspect den.aspects.disk.root-btrfs-mirror && host.settings.impermanence.wipeRootOnBoot)
+            (
+              host.hasAspect den.aspects.disk.root-btrfs-mirror && host.settings.core.impermanence.wipeRootOnBoot
+            )
             {
               boot.initrd.systemd = {
                 services.rollback = {
