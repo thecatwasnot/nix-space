@@ -1,9 +1,15 @@
-{ lib, ... }:
+{ den, lib, ... }:
 let
   inherit (lib) mkOption types;
 in
 {
   den.schema.user.imports = [
+    {
+      options.settings = lib.mkOption {
+        type = import ./_settings-type.nix { inherit den lib; };
+        default = { };
+      };
+    }
     {
       options = {
         identity = {

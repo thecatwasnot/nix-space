@@ -3,7 +3,7 @@
     includes = with den.aspects; [
       applications.dev.security.gpg
 
-      #applications.dev.git
+      applications.dev.git
 
       #applications.dev.editor.nvf
       #applications.dev.shell.nix-index
