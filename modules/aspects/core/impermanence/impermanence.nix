@@ -57,6 +57,19 @@
         pkgs,
         ...
       }:
+      let
+        rootLuks = builtins.filter (lib.hasPrefix "root-") (
+          builtins.attrNames config.boot.initrd.luks.devices
+        );
+
+        # systemd escapes "-" in unit names as \x2d
+        escapeUnit = name: lib.replaceStrings [ "-" ] [ "\\x2d" ] name;
+        rootDevUnits = map (name: "dev-mapper-${escapeUnit name}.device") rootLuks;
+
+        # Btrfs assembles a multi-device filesystem from any member,
+        # so mounting the first one is enough once all are open.
+        firstRootMapper = builtins.head (lib.sort lib.lessThan rootLuks);
+      in
       {
         config =
           lib.mkIf
@@ -68,19 +81,18 @@
                 services.rollback = {
                   description = "Rollback BTRFS root subvolume to a pristine state";
                   wantedBy = [ "initrd.target" ];
+                  requires = rootDevUnits;
                   after = [
                     "local-fs-pre.target"
                   ]
-                  ++ map (name: "systemd-cryptsetup@${name}.service") (
-                    builtins.attrNames config.boot.initrd.luks.devices
-                  );
+                  ++ rootDevUnits;
                   before = [ "sysroot.mount" ];
                   unitConfig.DefaultDependencies = "no";
                   serviceConfig.Type = "oneshot";
                   script = ''
                     set -euo pipefail
                     mkdir -p /mnt
-                    mount -o subvol=/ /dev/disk/by-label/nixos /mnt
+                    mount -o subvol=/ /dev/mapper/${firstRootMapper} /mnt
                     trap 'umount /mnt' EXIT
 
                     mkdir -p /mnt/old_roots

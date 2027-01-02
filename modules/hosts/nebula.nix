@@ -20,7 +20,7 @@
           luks-key = "/dev/disk/by-id/usb-Verbatim_STORE_N_GO_7D93B02BDDE998BE-0:0";
         };
       };
-      core.impermanence.wipeRootOnBoot = false;
+      core.impermanence.wipeRootOnBoot = true;
     };
     sshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH63k84W8ZgcQPPJN8bJ2shKTk74s9qWP0MCoE+k32z7";
   };
